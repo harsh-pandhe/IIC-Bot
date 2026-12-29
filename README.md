@@ -1,23 +1,22 @@
 <div align="center">
 
-# IIC Compliance Bot (shelved)
+# IIC Compliance Bot — RAG Assistant for Campus Governance
 
-**A RAG chat assistant that answered questions about the IIC-SIT club's SOPs, rules and workflows.**
+**A RAG chat assistant that answers questions about the IIC-SIT club's SOPs, rules and workflows, grounded in the club's own documents.**
 
-[![Status: Shelved](https://img.shields.io/badge/status-shelved%20Dec%202026-lightgrey.svg)](#status)
+[![Showcase](https://img.shields.io/badge/showcase-portfolio%20project-blue.svg)](#what-it-does)
+[![Status](https://img.shields.io/badge/demo-offline%20since%20Dec%202026-lightgrey.svg)](#status)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 </div>
 
-> **Status: shelved in December 2026.** The hosted demo is switched off and this repository is archived (read-only). It stays here as a record of the project. Nothing is deployed anywhere.
+## What it does
 
-## What it was
+IIC-Bot is a chat assistant for members of the Institution's Innovation Council at SIT Lonavala. A student or faculty member types a question ("what does the hiring SOP say about interviews?") and the bot answers from the club's own documents: 23 SOPs and rule books, such as the constitution, the penalty schedule and each team's SOP.
 
-IIC-Bot was a chat assistant for members of the Institution's Innovation Council at SIT Lonavala. A student or faculty member typed a question ("what does the hiring SOP say about interviews?") and the bot answered from the club's own documents: 23 SOPs and rule books, such as the constitution, the penalty schedule and each team's SOP.
+It uses retrieval-augmented generation (RAG): the SOP PDFs are split into chunks, embedded and stored in a vector index, and each question pulls the closest chunks into the prompt, so answers stay grounded in the documents instead of the model's guesses.
 
-It used retrieval-augmented generation (RAG): the SOP PDFs were split into chunks, embedded and stored in a vector index, and each question pulled the closest chunks into the prompt so the answer stayed grounded in the documents.
-
-## How it worked
+## How it works
 
 ```mermaid
 flowchart TD
@@ -38,24 +37,21 @@ flowchart TD
 | Model | Groq `llama-3.1-8b-instant` |
 | Storage | MongoDB (Mongoose), Redis cache (optional) |
 
-Features: streaming answers, answer ratings, chat history for signed-in users, an admin view of usage analytics, and a cache-clear endpoint.
+## Highlights
 
-## Where it ran (now off)
-
-| Part | Host | State |
-|---|---|---|
-| Chat UI | Vercel (free) | Project paused, Dec 2026 |
-| API | Render (free web service) | Being suspended, Dec 2026 |
-| Vectors, model, data | Pinecone, Groq, MongoDB Atlas, Hugging Face (free tiers) | Not in use; keys to be revoked |
+- **Grounded answers:** every reply is built from the top-matching SOP chunks, not from the model's memory.
+- **Streaming chat:** answers stream token by token over `/chat/stream`.
+- **Accounts and history:** JWT sign-in, saved chat history, and answer ratings for feedback.
+- **Admin view:** usage analytics, content the bot learned from conversations, and a cache-clear control.
+- **Hardened API:** rate limits per route, input validation, an environment validator at start-up, structured logs, and a security scan in CI.
 
 ## Source code
 
-The source lives in the private companion repository `harsh-pandhe/IIC-Bot-core`, which has full instructions to run it locally. It is archived too. If you'd like to read it, contact me below.
+This public repository is the showcase: overview, architecture and changelog. The source lives in the private companion repository `harsh-pandhe/IIC-Bot-core`, which has full instructions to run it locally. Recruiters and reviewers can ask for read access with the [access request template](.github/ISSUE_TEMPLATE/request_access.yml) or by email.
 
 ## Status
 
-- Last working version: December 2026.
-- No further work planned. The repository is archived on GitHub.
+- Built and run in 2026 (chat UI on Vercel, API on Render). The hosted demo was switched off in December 2026 and there's no further development planned; the code and docs stay here as a showcase.
 - See [CHANGELOG.md](CHANGELOG.md) for the history.
 
 ## Contact
