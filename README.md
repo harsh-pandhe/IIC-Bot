@@ -1,81 +1,62 @@
 <div align="center">
 
-# IIC Compliance Officer Bot — RAG Assistant for Campus Governance
+# IIC Compliance Bot (shelved)
 
-**Retrieval-Augmented Generation (RAG) AI assistant answering IIC SOPs, compliance rules, and workflows in real time.**
+**A RAG chat assistant that answered questions about the IIC-SIT club's SOPs, rules and workflows.**
 
+[![Status: Shelved](https://img.shields.io/badge/status-shelved%20Dec%202026-lightgrey.svg)](#status)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Security Policy](https://img.shields.io/badge/Security-Policy-green.svg)](SECURITY.md)
-[![Private Core](https://img.shields.io/badge/Source-Private%20Core-orange.svg)](.github/ISSUE_TEMPLATE/request_access.yml)
-
-Live Demo: https://iic-bot.vercel.app
 
 </div>
 
----
+> **Status: shelved in December 2026.** The hosted demo is switched off and this repository is archived (read-only). It stays here as a record of the project. Nothing is deployed anywhere.
 
-## Overview
+## What it was
 
-This public repository serves as the **documentation, architecture showcase, changelog, and issue tracker** for **IIC-Bot**. To protect operational configurations, API keys, and proprietary core logic, the source code is maintained in the private companion repository `harsh-pandhe/IIC-Bot-core`.
+IIC-Bot was a chat assistant for members of the Institution's Innovation Council at SIT Lonavala. A student or faculty member typed a question ("what does the hiring SOP say about interviews?") and the bot answered from the club's own documents: 23 SOPs and rule books, such as the constitution, the penalty schedule and each team's SOP.
 
-## Key Capabilities
+It used retrieval-augmented generation (RAG): the SOP PDFs were split into chunks, embedded and stored in a vector index, and each question pulled the closest chunks into the prompt so the answer stayed grounded in the documents.
 
-- **RAG Knowledge Base:** Semantic retrieval over official IIC SOPs and institutional guidelines
-- **Ultra-Fast Inference:** Groq-hosted LLaMA 3.3 responses grounded in Pinecone embeddings
-- **Redis Caching & Logging:** Low-latency repeated query caching and structured audit logs
-- **Production CI:** Automated dependency and security workflow checks
-
-## System Architecture
+## How it worked
 
 ```mermaid
 flowchart TD
-    U[Faculty / Student] --> FE[Next.js Chat UI]
-    FE --> BE[Express API + Env Validator]
-    BE --> RD[(Redis Cache)]
-    BE --> PC[(Pinecone Vector Index)]
-    PC --> LLM[Groq LLaMA 3.3 via LangChain]
+    U[Student / faculty] --> FE[Next.js chat UI]
+    FE -->|POST /chat, /chat/stream| BE[Express API]
+    BE --> RD[(Redis cache, optional)]
+    BE --> DB[(MongoDB: users, chat history, ratings)]
+    BE --> PC[(Pinecone vector index)]
+    BE --> LLM[Groq: llama-3.1-8b-instant via LangChain]
+    ING[ingest.js] -->|SOP PDFs to BGE embeddings| PC
 ```
-
-## Request / Data Flow
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant UI as IIC-Bot Web
-    participant API as Express RAG API
-    participant PC as Pinecone
-    participant LLM as Groq LLaMA 3.3
-    User->>UI: Ask SOP Compliance Question
-    UI->>API: POST /api/chat
-    API->>PC: Similarity Search (Top-K)
-    PC-->>API: Relevant SOP Chunks
-    API->>LLM: Grounded Prompt + Context
-    LLM-->>UI: Cited Compliance Answer
-```
-
-## Technology Stack
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | Next.js + TypeScript + Tailwind |
-| **Backend** | Node.js + Express + Redis |
-| **AI / RAG** | LangChain + Groq LLaMA 3.3 + Pinecone Vector DB |
-| **Security** | GitHub Actions CI + Env Validator |
+| Frontend | Next.js, TypeScript, Tailwind CSS |
+| Backend | Node.js, Express 5, rate limiting, JWT auth, Winston logs |
+| Retrieval | LangChain, Pinecone, Hugging Face `BAAI/bge-base-en-v1.5` embeddings |
+| Model | Groq `llama-3.1-8b-instant` |
+| Storage | MongoDB (Mongoose), Redis cache (optional) |
 
-## Dual-Repo Security Model
+Features: streaming answers, answer ratings, chat history for signed-in users, an admin view of usage analytics, and a cache-clear endpoint.
 
-```mermaid
-flowchart LR
-    PUB[Public Showcase: IIC-Bot] -->|Docs, Issues, Releases| EXT[Community / Recruiters]
-    EXT -->|Access Request Issue| REV[Maintainer Review]
-    REV -->|Approved| CORE[Private Core: IIC-Bot-core]
-```
+## Where it ran (now off)
 
-## Request Private Core Access
+| Part | Host | State |
+|---|---|---|
+| Chat UI | Vercel (free) | Project paused, Dec 2026 |
+| API | Render (free web service) | Being suspended, Dec 2026 |
+| Vectors, model, data | Pinecone, Groq, MongoDB Atlas, Hugging Face (free tiers) | Not in use; keys to be revoked |
 
-Recruiters, collaborators, and technical reviewers can request read access to `IIC-Bot-core`:
-1. Open an issue using the **[Request Private Core Access](.github/ISSUE_TEMPLATE/request_access.yml)** template, or
-2. Reach out directly via the contact channels below.
+## Source code
+
+The source lives in the private companion repository `harsh-pandhe/IIC-Bot-core`, which has full instructions to run it locally. It is archived too. If you'd like to read it, contact me below.
+
+## Status
+
+- Last working version: December 2026.
+- No further work planned. The repository is archived on GitHub.
+- See [CHANGELOG.md](CHANGELOG.md) for the history.
 
 ## Contact
 
